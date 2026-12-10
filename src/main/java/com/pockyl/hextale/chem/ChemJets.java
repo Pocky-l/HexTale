@@ -94,8 +94,11 @@ public final class ChemJets {
 
     /** Whether a glider on the wearer could open now, Skypack with air or elytra alike: a tap of jump then belongs to it. */
     public static boolean glider(Player player) {
+        if (player == null) {
+            return false;
+        }
         for (EquipmentSlot slot : EquipmentSlot.values()) {
-            if (com.pockyl.hextale.port.PortEntities.canGlideUsing(player.getItemBySlot(slot), slot)) {
+            if (com.pockyl.hextale.port.PortEntities.canGlideUsing(player, player.getItemBySlot(slot), slot)) {
                 return true;
             }
         }

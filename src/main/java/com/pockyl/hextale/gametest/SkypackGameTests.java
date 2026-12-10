@@ -29,11 +29,12 @@ public final class SkypackGameTests {
 
     @HexTest
     public static void theSkypackGlidesOnlyWithAir(GameTestHelper helper) {
+        Zombie wearer = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, AT);
         ItemStack pack = new ItemStack(ModItems.HEXTECH_SKYPACK.get());
-        helper.assertFalse(com.pockyl.hextale.port.PortEntities.canGlideUsing(pack, EquipmentSlot.CHEST), "an empty pack does not glide");
+        helper.assertFalse(com.pockyl.hextale.port.PortEntities.canGlideUsing(wearer, pack, EquipmentSlot.CHEST), "an empty pack does not glide");
         HextechSkypackItem.setAir(pack, 10);
-        helper.assertTrue(com.pockyl.hextale.port.PortEntities.canGlideUsing(pack, EquipmentSlot.CHEST), "a pack with air glides");
-        helper.assertFalse(com.pockyl.hextale.port.PortEntities.canGlideUsing(pack, EquipmentSlot.HEAD), "only on the back");
+        helper.assertTrue(com.pockyl.hextale.port.PortEntities.canGlideUsing(wearer, pack, EquipmentSlot.CHEST), "a pack with air glides");
+        helper.assertFalse(com.pockyl.hextale.port.PortEntities.canGlideUsing(wearer, pack, EquipmentSlot.HEAD), "only on the back");
         helper.assertTrue(RuneHolder.of(pack) == RuneHolder.SKYPACK, "the pack takes runes");
         helper.succeed();
     }
@@ -50,7 +51,7 @@ public final class SkypackGameTests {
                 "gliding is free");
         HextechSkypackItem.setAir(pack, HextechSkypackItem.LAUNCH_AIR);
         helper.assertFalse(HextechSkypackItem.canLaunch(pack), "the last of the air is kept for gliding, not launched");
-        helper.assertTrue(com.pockyl.hextale.port.PortEntities.canGlideUsing(pack, EquipmentSlot.CHEST), "with that little air it still glides");
+        helper.assertTrue(com.pockyl.hextale.port.PortEntities.canGlideUsing(wearer, pack, EquipmentSlot.CHEST), "with that little air it still glides");
         RuneHolder.SKYPACK.set(pack, PickaxeRunes.EMPTY.with(SkypackRune.DAM.rune(), 3));
         helper.assertTrue(HextechSkypackItem.strength(pack, SkypackRune.DAM) == 3, "the pack reads its runes");
         helper.succeed();
